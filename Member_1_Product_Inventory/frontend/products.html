@@ -1,0 +1,118 @@
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title" id="product-form-title">Add New Product</h2>
+  </div>
+  <form id="product-form" novalidate>
+    <input type="hidden" id="editing-product-id" value="">
+    <div class="form-grid">
+      <div class="field">
+        <label for="p-type">Product Type</label>
+        <select id="p-type" name="product_type">
+          <option value="Product">Standard Product</option>
+          <option value="ElectronicProduct">Electronic Product</option>
+          <option value="PerishableProduct">Perishable Product</option>
+          <option value="TrackedProduct">Tracked Product (Promo)</option>
+        </select>
+        <div class="field-error" data-error-for="product_type"></div>
+      </div>
+      <div class="field">
+        <label for="p-name">Product Name</label>
+        <input id="p-name" name="name" type="text" required placeholder="e.g. Wireless Mouse">
+        <div class="field-error" data-error-for="name"></div>
+      </div>
+      <div class="field">
+        <label for="p-category">Category</label>
+        <select id="p-category" name="category"></select>
+        <div class="field-error" data-error-for="category"></div>
+      </div>
+      <div class="field">
+        <label for="p-purchase">Purchase Price (Rs.)</label>
+        <input id="p-purchase" name="purchase_price" type="number" step="0.01" min="0" required>
+        <div class="field-error" data-error-for="purchase_price"></div>
+      </div>
+      <div class="field">
+        <label for="p-selling">Selling Price (Rs.)</label>
+        <input id="p-selling" name="selling_price" type="number" step="0.01" min="0" required>
+        <div class="field-error" data-error-for="selling_price"></div>
+      </div>
+      <div class="field">
+        <label for="p-qty">Quantity</label>
+        <input id="p-qty" name="quantity" type="number" step="1" min="0" required>
+        <div class="field-error" data-error-for="quantity"></div>
+      </div>
+      <div class="field">
+        <label for="p-min">Minimum Stock</label>
+        <input id="p-min" name="minimum_stock" type="number" step="1" min="0" required>
+        <div class="field-error" data-error-for="minimum_stock"></div>
+      </div>
+      <div class="field" id="field-warranty" hidden>
+        <label for="p-warranty">Warranty (Months)</label>
+        <input id="p-warranty" name="warranty_months" type="number" step="1" min="0" value="12">
+        <div class="field-error" data-error-for="warranty_months"></div>
+      </div>
+      <div class="field" id="field-expiry" hidden>
+        <label for="p-expiry">Expiry Date</label>
+        <input id="p-expiry" name="expiry_date" type="date">
+        <div class="field-error" data-error-for="expiry_date"></div>
+      </div>
+      <div class="field" id="field-sku" hidden>
+        <label for="p-sku">SKU</label>
+        <input id="p-sku" name="sku" type="text" placeholder="e.g. SKU-101">
+        <div class="field-error" data-error-for="sku"></div>
+      </div>
+      <div class="field" id="field-promo" hidden>
+        <label for="p-promo">Promo Discount (%)</label>
+        <input id="p-promo" name="discount_percent" type="number" step="0.1" min="0" max="100" value="0">
+        <div class="field-error" data-error-for="discount_percent"></div>
+      </div>
+    </div>
+    <div class="preview-box" id="product-margin-preview">Enter purchase price, selling price, and quantity to preview margin and stock value.</div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" id="product-submit-btn">Save Product</button>
+      <button type="button" class="btn btn-secondary" id="product-cancel-btn" hidden>Cancel Edit</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Product Catalog</h2>
+  </div>
+  <div class="toolbar">
+    <div class="field">
+      <label for="filter-q">Search</label>
+      <input id="filter-q" type="search" placeholder="ID, name, category...">
+    </div>
+    <div class="field">
+      <label for="filter-cat">Category</label>
+      <select id="filter-cat">
+        <option value="All">All Categories</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="filter-stock">Stock Status</label>
+      <select id="filter-stock">
+        <option value="">All Items</option>
+        <option value="true">Low Stock Only</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="filter-sort">Sort By</label>
+      <select id="filter-sort">
+        <option value="product_id">ID</option>
+        <option value="name">Name</option>
+        <option value="selling_price">Selling Price</option>
+        <option value="quantity">Quantity</option>
+        <option value="value">Inventory Value</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="filter-order">Order</label>
+      <select id="filter-order">
+        <option value="asc">Ascending</option>
+        <option value="desc">Descending</option>
+      </select>
+    </div>
+  </div>
+  <div id="products-table-wrap"></div>
+</section>

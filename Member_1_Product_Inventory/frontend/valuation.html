@@ -1,0 +1,32 @@
+<section class="kpi-grid" id="val-kpis"></section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Bulk Price Adjustment (map + lambda)</h2>
+  </div>
+  <form id="bulk-price-form" class="toolbar" novalidate>
+    <div class="field">
+      <label for="bp-cat">Category</label>
+      <select id="bp-cat"></select>
+    </div>
+    <div class="field">
+      <label for="bp-percent">Adjustment (%)</label>
+      <input id="bp-percent" type="number" step="0.5" min="-90" max="200" value="5">
+    </div>
+    <button type="submit" class="btn btn-primary">Apply Adjustment</button>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Valuation by Category</h2>
+  </div>
+  <div id="val-categories"></div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Product Valuation Breakdown</h2>
+  </div>
+  <div id="val-items"></div>
+</section>
