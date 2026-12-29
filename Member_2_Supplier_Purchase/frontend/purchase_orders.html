@@ -1,0 +1,76 @@
+<div id="po-module-notice"></div>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Create Purchase Order</h2>
+  </div>
+  <form id="po-form" novalidate>
+    <div class="form-grid">
+      <div class="field">
+        <label for="po-supplier">Supplier</label>
+        <select id="po-supplier" required></select>
+      </div>
+      <div class="field">
+        <label for="po-product">Product</label>
+        <select id="po-product" required></select>
+        <input id="po-product-text" type="text" placeholder="Product ID (e.g. P101)" hidden>
+      </div>
+      <div class="field">
+        <label for="po-qty">Quantity</label>
+        <input id="po-qty" type="number" step="1" min="1" value="10" required>
+        <div class="field-error" data-error-for="quantity"></div>
+      </div>
+      <div class="field">
+        <label for="po-cost">Unit Cost (Rs.)</label>
+        <input id="po-cost" type="number" step="0.01" min="0" value="0" required>
+        <div class="field-error" data-error-for="unit_cost"></div>
+      </div>
+      <div class="field">
+        <label for="po-tax">Tax Rate (%)</label>
+        <input id="po-tax" type="number" step="0.5" min="0" max="100" value="5" required>
+      </div>
+    </div>
+    <div class="preview-box" id="po-preview">Select a supplier and enter cost/quantity to preview total.</div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Create Purchase Order</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Purchase Order History</h2>
+  </div>
+  <div class="toolbar">
+    <div class="field">
+      <label for="po-q">Search</label>
+      <input id="po-q" type="search" placeholder="Order ID, product, supplier...">
+    </div>
+    <div class="field">
+      <label for="po-status">Status</label>
+      <select id="po-status">
+        <option value="All">All Statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="Received">Received</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="po-sort">Sort By</label>
+      <select id="po-sort">
+        <option value="order_id">Order ID</option>
+        <option value="total_cost">Total Cost</option>
+        <option value="quantity">Quantity</option>
+        <option value="status">Status</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="po-order">Order</label>
+      <select id="po-order">
+        <option value="desc">Descending</option>
+        <option value="asc">Ascending</option>
+      </select>
+    </div>
+  </div>
+  <div id="po-table-wrap"></div>
+</section>

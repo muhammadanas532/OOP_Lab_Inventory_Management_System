@@ -1,0 +1,109 @@
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title" id="supplier-form-title">Add New Supplier</h2>
+  </div>
+  <form id="supplier-form" novalidate>
+    <input type="hidden" id="editing-supplier-id" value="">
+    <div class="form-grid">
+      <div class="field">
+        <label for="sup-type">Supplier Type</label>
+        <select id="sup-type">
+          <option value="LocalSupplier">Local Supplier</option>
+          <option value="InternationalSupplier">International Supplier</option>
+          <option value="VerifiedInternationalSupplier">Verified International Supplier</option>
+          <option value="Supplier">Standard Supplier</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sup-name">Name</label>
+        <input id="sup-name" type="text" required placeholder="e.g. TechSource Pakistan">
+        <div class="field-error" data-error-for="name"></div>
+      </div>
+      <div class="field">
+        <label for="sup-phone">Phone</label>
+        <input id="sup-phone" type="text" required placeholder="e.g. 0300-1112233">
+        <div class="field-error" data-error-for="phone"></div>
+      </div>
+      <div class="field">
+        <label for="sup-email">Email</label>
+        <input id="sup-email" type="email" required placeholder="e.g. sales@example.com">
+        <div class="field-error" data-error-for="email"></div>
+      </div>
+      <div class="field">
+        <label for="sup-address">Address</label>
+        <input id="sup-address" type="text" required placeholder="Street / Industrial Area">
+        <div class="field-error" data-error-for="address"></div>
+      </div>
+      <div class="field">
+        <label for="sup-specialty">Specialty</label>
+        <select id="sup-specialty"></select>
+      </div>
+      <div class="field" id="sup-field-city">
+        <label for="sup-city">City</label>
+        <input id="sup-city" type="text" value="Lahore">
+      </div>
+      <div class="field" id="sup-field-country" hidden>
+        <label for="sup-country">Country</label>
+        <input id="sup-country" type="text" value="China">
+      </div>
+      <div class="field" id="sup-field-customs" hidden>
+        <label for="sup-customs">Customs Rate (%)</label>
+        <input id="sup-customs" type="number" step="0.5" min="0" max="100" value="8">
+      </div>
+      <div class="field" id="sup-field-verified" hidden>
+        <label for="sup-verified">Verified By</label>
+        <input id="sup-verified" type="text" value="Quality Assurance">
+      </div>
+      <div class="field" id="sup-field-audit" hidden>
+        <label for="sup-audit">Audit Note</label>
+        <input id="sup-audit" type="text" value="ISO 9001 Verified">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" id="sup-submit-btn">Save Supplier</button>
+      <button type="button" class="btn btn-secondary" id="sup-cancel-btn" hidden>Cancel Edit</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Supplier Directory</h2>
+  </div>
+  <div class="toolbar">
+    <div class="field">
+      <label for="sup-q">Search</label>
+      <input id="sup-q" type="search" placeholder="ID, name, email, address...">
+    </div>
+    <div class="field">
+      <label for="sup-filter-spec">Specialty</label>
+      <select id="sup-filter-spec"><option value="All">All Specialties</option></select>
+    </div>
+    <div class="field">
+      <label for="sup-filter-type">Type</label>
+      <select id="sup-filter-type">
+        <option value="All">All Types</option>
+        <option value="LocalSupplier">Local</option>
+        <option value="InternationalSupplier">International</option>
+        <option value="VerifiedInternationalSupplier">Verified International</option>
+        <option value="Supplier">Standard</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sup-sort">Sort By</label>
+      <select id="sup-sort">
+        <option value="supplier_id">ID</option>
+        <option value="name">Name</option>
+        <option value="specialty">Specialty</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sup-order">Order</label>
+      <select id="sup-order">
+        <option value="asc">Ascending</option>
+        <option value="desc">Descending</option>
+      </select>
+    </div>
+  </div>
+  <div id="suppliers-table-wrap"></div>
+</section>
