@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAGE_TITLE}} — Smart Inventory</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <span class="brand-mark">SI</span>
+        <div>
+          <div class="brand-name">Smart Inventory</div>
+          <div class="brand-sub">OOP Management System</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        {{NAV_HTML}}
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="nav-link" href="/system/mro">MRO Inspector</a>
+        <button type="button" class="btn btn-secondary btn-sm btn-block" id="reset-demo-btn">Reset Demo Data</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+          <h1 class="page-title">{{PAGE_TITLE}}</h1>
+        </div>
+        <div class="topbar-right" id="topbar-meta"></div>
+      </header>
+
+      <main class="content" id="page-content">
+        {{PAGE_CONTENT}}
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="modal-backdrop" id="confirm-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirm-title">Confirm Action</h2>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/shared/app.js"></script>
+  {{PAGE_SCRIPT}}
+</body>
+</html>
